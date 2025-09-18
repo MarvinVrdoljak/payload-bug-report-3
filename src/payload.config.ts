@@ -16,6 +16,7 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import i18nextConfig from './next-i18next.config.js'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -73,6 +74,17 @@ export default buildConfig({
   sharp,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+    localization: {
+    locales: i18nextConfig.i18n.locales.map((locale) => {
+      return {
+        code: locale,
+        label: locale,
+        fallbackLocale: 'none',
+      }
+    }),
+    defaultLocale: i18nextConfig.i18n.defaultLocale,
+    fallback: false,
   },
   jobs: {
     access: {

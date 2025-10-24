@@ -7,7 +7,9 @@ import {
   lexicalEditor,
   UnderlineFeature,
   type LinkFields,
+  BlocksFeature,
 } from '@payloadcms/richtext-lexical'
+import { Comment } from '@/components/Comment'
 
 export const defaultLexical = lexicalEditor({
   features: [
@@ -42,6 +44,9 @@ export const defaultLexical = lexicalEditor({
           },
         ]
       },
+    }),
+    BlocksFeature({
+      blocks: [Comment], // https://payloadcms.com/docs/fields/blocks
     }),
   ],
 })
